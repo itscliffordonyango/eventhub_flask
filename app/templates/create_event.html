@@ -1,34 +1,15 @@
 {% extends "layout.html" %}
+{% block title %}Create an event | EventHub{% endblock %}
 {% block content %}
-<div class="container mt-5">
-    <h2 class="mb-4">Create New Event</h2>
-    <form method="POST" action="{{ url_for('create_event') }}">
-        <div class="mb-3">
-            <label for="name" class="form-label">Event Name</label>
-            <input type="text" class="form-control" id="name" name="name" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="description" class="form-label">Event Description</label>
-            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label for="location" class="form-label">Location</label>
-            <input type="text" class="form-control" id="location" name="location" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="date" class="form-label">Date</label>
-            <input type="date" class="form-control" id="date" name="date" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="category" class="form-label">Category</label>
-            <input type="text" class="form-control" id="category" name="category" required>
-        </div>
-
-        <button type="submit" class="btn btn-success">Create Event</button>
-    </form>
-</div>
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="mb-4"><a href="{{ url_for('main.home') }}" class="text-decoration-none">← All events</a><h1 class="h2 mt-3">Create an event</h1><p class="text-secondary">Share the details so attendees know what to expect.</p></div>
+  <form method="post" class="card border-0 shadow-sm"><div class="card-body p-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label for="name" class="form-label">Event name</label><input class="form-control" id="name" name="name" maxlength="150" required value="{{ request.form.get('name', '') }}"></div>
+    <div class="mb-3"><label for="description" class="form-label">Description</label><textarea class="form-control" id="description" name="description" rows="4" maxlength="5000" placeholder="What should attendees know?">{{ request.form.get('description', '') }}</textarea><div class="form-text">Add the key details, schedule, or anything attendees should bring.</div></div>
+    <div class="row g-3 mb-3"><div class="col-md-3"><label for="date" class="form-label">Date</label><input type="date" class="form-control" id="date" name="date" min="{{ today }}" required value="{{ request.form.get('date', '') }}"></div><div class="col-md-3"><label for="category" class="form-label">Category</label><input class="form-control" id="category" name="category" maxlength="100" placeholder="Music, community…" required value="{{ request.form.get('category', '') }}"></div><div class="col-md-3"><label for="ticket_capacity" class="form-label">Ticket capacity</label><input type="number" class="form-control" id="ticket_capacity" name="ticket_capacity" min="1" max="100000" required value="{{ request.form.get('ticket_capacity', 100) }}"></div><div class="col-md-3"><label for="ticket_price_kes" class="form-label">Price per ticket (KES)</label><input type="number" class="form-control" id="ticket_price_kes" name="ticket_price_kes" min="0" max="250000" required value="{{ request.form.get('ticket_price_kes', 0) }}"><div class="form-text">Set 0 for free entry.</div></div></div>
+    <div class="mb-4"><label for="location" class="form-label">Location</label><input class="form-control" id="location" name="location" maxlength="150" required value="{{ request.form.get('location', '') }}"></div>
+    <button class="btn btn-success" type="submit">Publish event</button>
+  </div></form>
+</div></div>
 {% endblock %}

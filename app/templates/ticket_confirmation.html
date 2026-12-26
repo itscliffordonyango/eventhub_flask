@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Ticket {{ ticket.booking_reference }} | EventHub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="alert alert-success"><strong>Ticket confirmed.</strong> Keep this ticket for event check-in.</div>
+  <article class="card border-0 shadow-sm"><div class="card-body p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between gap-3"><div><p class="text-uppercase small text-secondary fw-semibold mb-1">EventHub ticket</p><h1 class="h2">{{ ticket.event.name }}</h1></div><span class="badge text-bg-success align-self-start">Confirmed</span></div>
+    <hr>
+    <div class="row g-3"><div class="col-sm-6"><span class="small text-secondary d-block">Attendee</span><strong>{{ ticket.user.name }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Event date</span><strong>{{ ticket.event.date }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Location</span><strong>{{ ticket.event.location }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Ticket type</span><strong>{{ ticket.ticket_type }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Quantity</span><strong>{{ ticket.quantity }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Booking reference</span><strong class="font-monospace">{{ ticket.booking_reference }}</strong></div><div class="col-sm-6"><span class="small text-secondary d-block">Price</span><strong>{% if ticket.payment %}KES {{ ticket.payment.amount_kes }}{% else %}Free{% endif %}</strong></div>{% if ticket.payment %}<div class="col-sm-6"><span class="small text-secondary d-block">Payment receipt</span><strong class="font-monospace">{{ ticket.payment.mpesa_receipt if ticket.payment.provider == 'mpesa' else ticket.payment.provider_reference }}</strong></div>{% endif %}</div>
+    {% if ticket.payment and ticket.payment.status == 'paid' %}<div class="alert alert-success mt-4 mb-0">Payment confirmed via {{ 'M-Pesa' if ticket.payment.provider == 'mpesa' else 'card' }}.</div>{% else %}<div class="alert alert-light border mt-4 mb-0">This is a free ticket booking.</div>{% endif %}
+  </div><div class="card-footer bg-white p-3 d-flex flex-wrap gap-2"><a class="btn btn-primary" href="{{ url_for('main.download_ticket', ticket_id=ticket.id) }}">Download ticket PDF</a><a class="btn btn-outline-secondary" href="{{ url_for('main.my_tickets') }}">My tickets</a></div></article>
+</div></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}Edit {{ event.name }} | EventHub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="mb-4"><a href="{{ url_for('main.my_events') }}" class="text-decoration-none">← My events</a><h1 class="h2 mt-3">Edit event</h1><p class="text-secondary">Update the details attendees see.</p></div>
+  <form method="post" class="card border-0 shadow-sm"><div class="card-body p-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label for="name" class="form-label">Event name</label><input class="form-control" id="name" name="name" maxlength="150" required value="{{ request.form.get('name', event.name) }}"></div>
+    <div class="mb-3"><label for="description" class="form-label">Description</label><textarea class="form-control" id="description" name="description" rows="4" maxlength="5000">{{ request.form.get('description', event.description or '') }}</textarea></div>
+    <div class="row g-3 mb-3"><div class="col-md-3"><label for="date" class="form-label">Date</label><input type="date" class="form-control" id="date" name="date" min="{{ today }}" required value="{{ request.form.get('date', event.date) }}"></div><div class="col-md-3"><label for="category" class="form-label">Category</label><input class="form-control" id="category" name="category" maxlength="100" required value="{{ request.form.get('category', event.category) }}"></div><div class="col-md-3"><label for="ticket_capacity" class="form-label">Ticket capacity</label><input type="number" class="form-control" id="ticket_capacity" name="ticket_capacity" min="{{ event.tickets_sold + event.tickets_reserved }}" max="100000" required value="{{ request.form.get('ticket_capacity', event.ticket_capacity) }}"></div><div class="col-md-3"><label for="ticket_price_kes" class="form-label">Price per ticket (KES)</label><input type="number" class="form-control" id="ticket_price_kes" name="ticket_price_kes" min="0" max="250000" required value="{{ request.form.get('ticket_price_kes', event.ticket_price_kes) }}"></div></div>
+    <div class="mb-4"><label for="location" class="form-label">Location</label><input class="form-control" id="location" name="location" maxlength="150" required value="{{ request.form.get('location', event.location) }}"></div>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+  </div></form>
+</div></div>
+{% endblock %}

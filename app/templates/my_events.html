@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}My events | EventHub{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><h1 class="h2 mb-1">My events</h1><p class="text-secondary mb-0">Manage the events you have published.</p></div><a class="btn btn-success" href="{{ url_for('main.create_event') }}">Create an event</a></div>
+{% if events %}
+  <div class="d-grid gap-3">
+    {% for event in events %}
+      <article class="card border-0 shadow-sm"><div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="flex-grow-1"><span class="badge text-bg-primary mb-2">{{ event.category }}</span><h2 class="h5 mb-1">{{ event.name }}</h2><p class="text-secondary mb-2">{{ event.date }} · {{ event.location }} · {% if event.ticket_price_kes %}KES {{ event.ticket_price_kes }} per ticket{% else %}Free{% endif %}</p><div class="d-flex flex-wrap gap-3 small"><span><strong>{{ event.ticket_capacity }}</strong> total</span><span><strong>{{ event.tickets_sold }}</strong> sold</span><span><strong>{{ event.tickets_reserved }}</strong> payment pending</span><span><strong>{{ event.tickets_remaining }}</strong> available</span></div><div class="progress mt-2" role="progressbar" aria-label="Tickets sold" aria-valuenow="{{ event.tickets_sold }}" aria-valuemin="0" aria-valuemax="{{ event.ticket_capacity }}" style="height: .5rem; max-width: 360px"><div class="progress-bar" style="width: {{ (event.tickets_sold / event.ticket_capacity * 100)|round|int }}%"></div></div></div>
+        <div class="d-flex gap-2"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.edit_event', event_id=event.id) }}">Edit</a>
+          {% if not event.tickets %}<form method="post" action="{{ url_for('main.delete_event', event_id=event.id) }}" onsubmit="return confirm('Delete this event?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger btn-sm" type="submit">Delete</button></form>{% endif %}
+        </div>
+      </div></article>
+    {% endfor %}
+  </div>
+{% else %}<div class="text-center bg-white rounded-4 shadow-sm p-5"><h2 class="h5">You haven’t published an event yet</h2><p class="text-secondary">Create your first event to start welcoming attendees.</p><a class="btn btn-success" href="{{ url_for('main.create_event') }}">Create an event</a></div>{% endif %}
+{% endblock %}
